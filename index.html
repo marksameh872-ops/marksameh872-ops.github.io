@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مارك سامح | مطوّر تطبيقات وألعاب</title>
+<meta name="description" content="بورتفوليو مارك سامح: تطبيقات وألعاب أندرويد ومواقع ومهارات ذكاء اصطناعي، منتجات عربية سهلة وجميلة.">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="مارك سامح | مطوّر تطبيقات وألعاب">
+<meta property="og:description" content="تطبيقات وألعاب أندرويد ومواقع ومهارات ذكاء اصطناعي من صنع مارك سامح.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero" id="home">
+  <div class="banner" aria-hidden="true">
+    <span class="banner-shape shape-a"></span>
+    <span class="banner-shape shape-b"></span>
+    <span class="banner-shape shape-c"></span>
+    <span class="banner-word">تطبيقات • ألعاب • مواقع</span>
+  </div>
+  <div class="hero-inner">
+    <div class="avatar" aria-hidden="true">M</div>
+    <h1>مارك سامح</h1>
+    <p class="tagline">مطوّر تطبيقات وألعاب أندرويد ومواقع، بيبني منتجات عربية سهلة وجميلة</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#works">شوف أعمالي</a>
+      <a class="btn btn-secondary" href="#skills">المهارات اللي عملتها</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="section featured" aria-labelledby="featured-title">
+    <div class="section-head">
+      <h2 id="featured-title">أعمال مميزة</h2>
+      <p>اسحب أو دوس على الأسهم واتفرج على أبرز المشاريع</p>
+    </div>
+    <div class="coverflow" id="coverflow" aria-roledescription="سلايدر أعمال مميزة">
+      <div class="coverflow-stage" id="coverflowStage"></div>
+      <button class="cf-arrow cf-prev" id="cfPrev" type="button" aria-label="العمل السابق">›</button>
+      <button class="cf-arrow cf-next" id="cfNext" type="button" aria-label="العمل التالي">‹</button>
+      <div class="cf-dots" id="cfDots" role="tablist" aria-label="اختيار عمل مميز"></div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+
+  <section class="section" id="works" aria-labelledby="works-title">
+    <div class="section-head">
+      <h2 id="works-title">كل الأعمال</h2>
+      <p>تطبيقات وألعاب ومهارات، دوس على أي مشروع عشان تشوف تفاصيله</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="تصنيف الأعمال">
+      <button class="tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">الكل</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-filter="apps">تطبيقات</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-filter="games">ألعاب</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-filter="skills">Skills</button>
+    </div>
+    <div class="grid" id="worksGrid"></div>
+  </section>
+
+  <section class="section skills-section" id="skills" aria-labelledby="skills-title">
+    <div class="section-head">
+      <h2 id="skills-title">مهارات كتبتها بنفسي</h2>
+      <p>دي ملفات توجيه كتبتها عشان أدوات الذكاء الاصطناعي تشتغل بطريقتي: تصميم أولًا، تنفيذ دقيق، وتسليم جاهز للاستخدام.</p>
+    </div>
+    <div class="grid skills-grid" id="skillsGrid"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-mark" aria-hidden="true">M</div>
+  <p>من صنع مارك سامح</p>
+  <small>تطبيقات وألعاب ومواقع عربية سهلة وجميلة</small>
+</footer>
+
+<nav class="dock" aria-label="تنقل سريع">
+  <a class="dock-item" href="#home"><span class="dock-icon" data-icon="home"></span><span>الرئيسية</span></a>
+  <a class="dock-item" href="#works"><span class="dock-icon" data-icon="grid"></span><span>الأعمال</span></a>
+  <a class="dock-item" href="#skills"><span class="dock-icon" data-icon="spark"></span><span>المهارات</span></a>
+</nav>
+
+<dialog class="modal" id="projectModal" aria-labelledby="modalTitle">
+  <button class="modal-close" id="modalClose" type="button" aria-label="إغلاق التفاصيل">×</button>
+  <div class="modal-icon" id="modalIcon"></div>
+  <span class="chip" id="modalChip"></span>
+  <h3 id="modalTitle"></h3>
+  <p id="modalDesc"></p>
+  <ul class="modal-features" id="modalFeatures"></ul>
+  <button class="btn btn-disabled" type="button" disabled>التحميل قريبًا</button>
+</dialog>
+
+<script src="app.js" defer></script>
+</body>
+</html>
