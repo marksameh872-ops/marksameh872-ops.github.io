@@ -89,10 +89,21 @@ const PROJECTS = [
 const FEATURED = ["fifawy", "walaa", "masrawy", "capsule", "astro"];
 const byId = Object.fromEntries(PROJECTS.map(p => [p.id, p]));
 
+/* ---------- لوجو كل مشروع ---------- */
+function logoHTML(p){
+  const src = (typeof LOGOS !== "undefined" && LOGOS[p.id]) || "";
+  return '<span class="card-icon logo-box"><img class="logo-img" src="' + src + '" alt="لوجو ' + p.name + '" width="192" height="192" loading="lazy"></span>';
+}
+document.querySelectorAll("[data-banner-logo]").forEach(el => {
+  if (typeof LOGOS !== "undefined" && LOGOS[el.dataset.bannerLogo]) el.src = LOGOS[el.dataset.bannerLogo];
+});
+const photoEl = document.getElementById("markPhoto");
+if (photoEl && typeof MARK_PHOTO !== "undefined") photoEl.src = MARK_PHOTO;
+
 /* ---------- كروت الأعمال ---------- */
 function cardHTML(p){
   return '<button class="card" type="button" data-project="' + p.id + '" data-cat="' + p.cat + '" aria-label="تفاصيل ' + p.name + '">' +
-    '<span class="card-icon" style="background:' + p.color + '">' + icon(p.icon) + '</span>' +
+    logoHTML(p) +
     '<h3>' + p.name + '</h3><p>' + p.desc + '</p>' +
     '<span class="chip">' + CATEGORIES[p.cat] + '</span></button>';
 }
@@ -115,7 +126,8 @@ const modal = document.getElementById("projectModal");
 function openProject(id){
   const p = byId[id]; if (!p) return;
   const mi = document.getElementById("modalIcon");
-  mi.innerHTML = icon(p.icon); mi.style.background = p.color;
+  mi.innerHTML = '<img class="logo-img" src="' + ((typeof LOGOS !== "undefined" && LOGOS[p.id]) || "") + '" alt="لوجو ' + p.name + '" width="192" height="192">';
+  mi.style.background = "transparent";
   document.getElementById("modalChip").textContent = CATEGORIES[p.cat];
   document.getElementById("modalTitle").textContent = p.name;
   document.getElementById("modalDesc").textContent = p.desc;
@@ -137,7 +149,7 @@ const dotsBox = document.getElementById("cfDots");
 stage.innerHTML = FEATURED.map(id => {
   const p = byId[id];
   return '<button class="cf-card" type="button" data-project="' + p.id + '" style="background:' + p.color + '" aria-label="تفاصيل ' + p.name + '">' +
-    '<span class="card-icon">' + icon(p.icon) + '</span><h3>' + p.name + '</h3><p>' + p.desc + '</p></button>';
+    logoHTML(p) + '<h3>' + p.name + '</h3><p>' + p.desc + '</p></button>';
 }).join("");
 dotsBox.innerHTML = FEATURED.map((id, i) =>
   '<button class="cf-dot" type="button" role="tab" data-index="' + i + '" aria-label="العمل المميز رقم ' + (i + 1) + '"></button>').join("");
@@ -183,3 +195,20 @@ document.getElementById("marqueeTrack").innerHTML = seq + seq;
 
 /* ---------- أيقونات الدوك ---------- */
 document.querySelectorAll(".dock-icon").forEach(el => { el.innerHTML = icon(el.dataset.icon); });
+
+/* ---------- أسماء كاملة في سطر واحد: صغّر الخط بدل القص ---------- */
+function fitNames(){
+  document.querySelectorAll(".card h3, .cf-card h3, .modal h3").forEach(el => {
+    el.style.fontSize = "";
+    let size = parseFloat(getComputedStyle(el).fontSize);
+    let guard = 40;
+    while (el.scrollWidth > el.clientWidth && size > 9 && guard-- > 0) {
+      size -= 0.5;
+      el.style.fontSize = size + "px";
+    }
+  });
+}
+fitNames();
+let fitTimer;
+window.addEventListener("resize", () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitNames, 120); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNames);
